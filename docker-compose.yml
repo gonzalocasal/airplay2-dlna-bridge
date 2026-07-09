@@ -1,12 +1,12 @@
-# AirPlay 2 → UPnP/DLNA renderer bridge
-# iPhone -(AirPlay2)-> shairport-sync -PCM-> bridge (FLAC over HTTP) -> renderer
+# AirPlay 1 → UPnP/DLNA renderer bridge
+# iPhone -(AirPlay)-> shairport-sync -PCM-> bridge (FLAC over HTTP) -> renderer
 #
 # Set HOST_IP and RENDERER_IP in .env before starting (see .env.example).
 
 services:
-  # AirPlay 2 receiver (nqptp is bundled inside this image)
+  # AirPlay 1 receiver (classic build; no nqptp/PTP required)
   shairport-sync:
-    image: mikebrady/shairport-sync:latest
+    image: mikebrady/shairport-sync:classic
     container_name: shairport-sync
     network_mode: host
     restart: unless-stopped
